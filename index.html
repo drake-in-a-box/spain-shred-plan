@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Spain Shred Plan</title>
+  <style>
+    :root {
+      --bg: #08111f;
+      --panel: rgba(12, 20, 36, 0.84);
+      --panel-2: rgba(22, 34, 58, 0.9);
+      --text: #eef4ff;
+      --muted: #9bb0d2;
+      --line: rgba(255,255,255,0.08);
+      --accent: #7dd3fc;
+      --accent-2: #a78bfa;
+      --good: #86efac;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #16345d 0%, #08111f 42%, #050a13 100%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 22px 16px 48px; }
+    .hero, .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 14px 50px rgba(0,0,0,0.28);
+    }
+    .hero { padding: 22px; margin-bottom: 18px; }
+    h1, h2, h3, p { margin: 0; }
+    h1 { font-size: 2rem; line-height: 1.05; letter-spacing: -0.04em; }
+    h2 { font-size: 1.05rem; margin-bottom: 12px; color: var(--accent); }
+    .sub { margin-top: 10px; color: var(--muted); line-height: 1.45; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+    .stat {
+      background: var(--panel-2);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 12px;
+    }
+    .stat b { display: block; font-size: 1.05rem; }
+    .stat span { color: var(--muted); font-size: 0.86rem; }
+    .tabs { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 18px; padding-bottom: 4px; }
+    .tab {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .tab.active { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #08111f; }
+    .grid { display: grid; gap: 14px; }
+    .card { padding: 18px; }
+    .hidden { display: none; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+    .pill {
+      font-size: 0.78rem;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 9px;
+    }
+    ul { margin: 12px 0 0 18px; padding: 0; line-height: 1.45; }
+    li + li { margin-top: 8px; }
+    .section-title { font-size: 1.12rem; margin-bottom: 10px; }
+    .day { display: grid; gap: 12px; }
+    .exercise { padding: 12px; border-radius: 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); }
+    .exercise b { color: #fff; }
+    .callout { border-left: 4px solid var(--warn); padding: 12px 12px 12px 14px; background: rgba(251, 191, 36, 0.08); color: #fef3c7; border-radius: 12px; line-height: 1.45; }
+    .good { border-left-color: var(--good); background: rgba(134,239,172,0.08); color: #dcfce7; }
+    a { color: var(--accent); text-decoration: none; }
+    .links a { display: block; margin-top: 8px; }
+    .small { color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
+    @media (max-width: 700px) {
+      .stats { grid-template-columns: 1fr; }
+      h1 { font-size: 1.7rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Spain Shred Plan</h1>
+      <p class="sub">30-minute weekday training block for the next 8 weeks. Goal: get leaner fast, keep muscle, and bias chest, shoulders, arms, and abs. This is built for a generally healthy adult. If you have injuries, heart issues, kidney disease, stimulant sensitivity, or meds that interact with supplements, route the supplement stack through a clinician first.</p>
+      <div class="stats">
+        <div class="stat"><b>Mon–Fri</b><span>30 min before work</span></div>
+        <div class="stat"><b>8 weeks</b><span>Upper-body biased fat-loss block</span></div>
+        <div class="stat"><b>Big lever</b><span>Diet + steps + sleep, not magic pills</span></div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="today">Today</button>
+      <button class="tab" data-tab="week">Weekly Plan</button>
+      <button class="tab" data-tab="supplements">Supplements</button>
+      <button class="tab" data-tab="food">Stay Away From</button>
+      <button class="tab" data-tab="sources">Best Sources</button>
+    </div>
+
+    <section class="grid" id="today"></section>
+    <section class="grid hidden" id="week"></section>
+    <section class="grid hidden" id="supplements"></section>
+    <section class="grid hidden" id="food"></section>
+    <section class="grid hidden" id="sources"></section>
+  </div>
+
+  <script>
+    const days = [
+      {
+        key: 'Monday',
+        focus: 'Push A — chest / shoulders / triceps',
+        pills: ['RIR 1–3', 'Rest 45–75 sec', 'Finish in 30 min'],
+        items: [
+          '5 min warmup: marching, squats, hip hinges, band pull-aparts, arm circles, scap push-ups',
+          'DB bench press — 3 x 6–10',
+          'DB overhead press — 3 x 8–12',
+          'Incline DB press or band-resisted push-up — 2 x 8–12',
+          'DB lateral raise — 2–3 x 12–20',
+          'Overhead DB triceps extension or band pressdown — 2 x 10–15',
+          'Dead bug or reverse crunch — 2 x 10–15'
+        ],
+        note: 'If short on time, superset incline press with triceps work.'
+      },
+      {
+        key: 'Tuesday',
+        focus: 'Lower body + abs + short conditioning',
+        pills: ['Leg maintenance', 'Core focus', '3-min finisher'],
+        items: [
+          '5 min warmup',
+          'Goblet squat — 3 x 8–12',
+          'DB Romanian deadlift — 3 x 8–12',
+          'Split squat or reverse lunge — 2 x 8–10 / side',
+          'Standing calf raise — 2 x 12–20',
+          'Abs circuit x 2: plank 30–45 sec, lying leg raise 8–15, side plank 20–30 sec / side',
+          'Optional finisher: 20 sec fast step-ups + 40 sec easy x 3'
+        ],
+        note: 'Leg day stays lean. Enough to keep muscle and help calorie burn without wrecking recovery.'
+      },
+      {
+        key: 'Wednesday',
+        focus: 'Pull + arms + abs',
+        pills: ['Back health', 'Arm volume', 'Abs'],
+        items: [
+          '5 min warmup',
+          'One-arm DB row — 3 x 8–12 / side',
+          'Band lat pulldown or band row — 3 x 10–15',
+          'Rear delt fly or band face pull — 2 x 12–20',
+          'DB curl — 2–3 x 8–12',
+          'Hammer curl — 2 x 10–15',
+          'Weighted crunch or band crunch — 2 x 10–20'
+        ],
+        note: 'Optional: 1–2 close-grip push-up sets if you want extra chest/triceps volume.'
+      },
+      {
+        key: 'Thursday',
+        focus: 'Push B — chest / shoulders / arms',
+        pills: ['Width day', 'Near failure on push-ups', 'Strict rests'],
+        items: [
+          '5 min warmup',
+          'Incline DB bench press — 3 x 8–12',
+          'Arnold press or DB shoulder press — 3 x 8–12',
+          'Push-up mechanical drop set x 2 rounds: feet-elevated → regular → kneeling',
+          'Lateral raise — 3 x 12–20',
+          'Band pressdown or lying DB triceps extension — 2 x 10–15',
+          'Hollow body hold or ab wheel — 2 sets'
+        ],
+        note: 'This is where shoulder cap and upper chest get the extra love.'
+      },
+      {
+        key: 'Friday',
+        focus: 'Full-body metabolic hypertrophy + abs',
+        pills: ['Density', 'Supersets', 'Sweat without nonsense'],
+        items: [
+          '5 min warmup',
+          'A1 DB bench press — 3 x 8–12',
+          'A2 DB row — 3 x 8–12 / side',
+          'B1 Goblet squat — 3 x 10–15',
+          'B2 DB Romanian deadlift — 3 x 10–15',
+          'C1 DB curl — 3 x 10–15',
+          'C2 Overhead triceps extension — 3 x 10–15',
+          'Ab circuit x 2: mountain climber 20–30 sec, reverse crunch 10–15, plank 30–45 sec'
+        ],
+        note: 'Keep rests tight. Better density beats random extra fluff.'
+      }
+    ];
+
+    const supplements = [
+      {
+        name: 'Whey or casein protein',
+        verdict: 'Buy',
+        why: 'Best practical helper for hitting protein. Huge lever during a cut.',
+        take: '20–40 g per serving as needed. Casein 30–40 g pre-bed if useful.',
+        caution: 'Skip if dairy intolerance wrecks you; use isolate or another protein source.',
+        link: 'https://www.amazon.com/s?k=whey+isolate+protein+powder'
+      },
+      {
+        name: 'Caffeine',
+        verdict: 'Buy',
+        why: 'Best legal acute performance enhancer here. Great for early workouts.',
+        take: '100–200 mg 30–60 min pre-workout to start. Keep it lower if sleep gets hit.',
+        caution: 'Not for anxiety, arrhythmia, uncontrolled BP, or if it trashes sleep.',
+        link: 'https://www.amazon.com/s?k=caffeine+tablets+200mg'
+      },
+      {
+        name: 'Electrolytes',
+        verdict: 'Conditional',
+        why: 'Worth it if you sweat hard, train in heat, go low-carb, or get headaches/cramps.',
+        take: 'Use before/during sweaty sessions. Prioritize sodium, not candy-water.',
+        caution: 'Be careful if you have BP, heart, or kidney issues.',
+        link: 'https://www.amazon.com/s?k=electrolyte+powder+high+sodium'
+      },
+      {
+        name: 'Psyllium fiber',
+        verdict: 'Buy',
+        why: 'Underrated weapon for satiety and not eating like an idiot later.',
+        take: 'Start 3–5 g daily with plenty of water; build toward 5–10 g/day.',
+        caution: 'Can bloat you if you go too hard too fast.',
+        link: 'https://www.amazon.com/s?k=psyllium+husk+powder'
+      },
+      {
+        name: 'Omega-3',
+        verdict: 'Conditional',
+        why: 'Health-first add-on if you do not eat much fatty fish.',
+        take: '1–2 g/day combined EPA + DHA with meals.',
+        caution: 'Use caution with blood thinners.',
+        link: 'https://www.amazon.com/s?k=fish+oil+epa+dha'
+      },
+      {
+        name: 'Vitamin D3',
+        verdict: 'Conditional',
+        why: 'Worth it if you are low. Not a magic body comp pill.',
+        take: 'Usually 1000–2000 IU/day with a meal containing fat.',
+        caution: 'Better if guided by labs if you plan higher doses.',
+        link: 'https://www.amazon.com/s?k=vitamin+d3+2000+iu'
+      },
+      {
+        name: 'Magnesium glycinate',
+        verdict: 'Conditional',
+        why: 'Can help if intake is weak or sleep/cramps are an issue.',
+        take: '200–400 mg elemental magnesium in the evening.',
+        caution: 'Avoid high-dose use with significant kidney disease.',
+        link: 'https://www.amazon.com/s?k=magnesium+glycinate'
+      },
+      {
+        name: 'L-citrulline',
+        verdict: 'Optional',
+        why: 'Small possible pre-workout boost. Much lower priority than protein/caffeine.',
+        take: '6–8 g 30–60 min pre-workout.',
+        caution: 'Can cause GI discomfort. Skip if budget matters.',
+        link: 'https://www.amazon.com/s?k=l+citrulline+powder'
+      }
+    ];
+
+    const avoid = [
+      'Liquid calories you pretend do not count: regular soda, juice, sweet coffee bombs, alcohol-heavy nights.',
+      '“Healthy” calorie traps: giant smoothie bowls, granola, nuts by the fistful, peanut butter freestyles.',
+      'Restaurant meals with no brakes: fries + bread basket + dessert + drinks.',
+      'Late-night chaos eating after under-eating protein all day.',
+      'Fake diet foods that keep you hungry: tiny bars, sugar bombs, “keto treats,” random supplement snacks.',
+      'Weekend blowouts that erase the weekday deficit.',
+      'Fat burners and proprietary bro-science stacks. Mostly a tax on desperation.'
+    ];
+
+    const sources = [
+      ['Examine', 'https://examine.com/', 'Best for supplement reality checks.'],
+      ['Stronger by Science', 'https://www.strongerbyscience.com/', 'Best for training science without idiot takes.'],
+      ['Renaissance Periodization', 'https://rpstrength.com/blogs/articles', 'Best for applied cutting and hypertrophy.'],
+      ['Precision Nutrition', 'https://www.precisionnutrition.com/blog', 'Best for sustainable eating and adherence.'],
+      ['FLEX', 'https://www.flexonline.com/', 'Legacy bodybuilding motivation, not your truth source.'],
+      ['Muscle & Fitness', 'https://www.muscleandfitness.com/', 'Useful for ideas and hype, but filter aggressively.']
+    ];
+
+    const todayHost = document.getElementById('today');
+    const weekHost = document.getElementById('week');
+    const supplementsHost = document.getElementById('supplements');
+    const foodHost = document.getElementById('food');
+    const sourcesHost = document.getElementById('sources');
+    const weekdayIndex = Math.min(new Date().getDay() - 1, 4);
+    const activeDay = days[weekdayIndex >= 0 ? weekdayIndex : 0];
+
+    function dayCard(day, intro=false) {
+      return `
+      <article class="card day">
+        ${intro ? '<h2>Open this and just do the work</h2>' : ''}
+        <div>
+          <div class="section-title">${day.key}</div>
+          <div class="small">${day.focus}</div>
+          <div class="meta">${day.pills.map(p => `<span class="pill">${p}</span>`).join('')}</div>
+        </div>
+        ${day.items.map(item => `<div class="exercise">${item}</div>`).join('')}
+        <div class="callout good">${day.note}</div>
+      </article>`;
+    }
+
+    todayHost.innerHTML = `
+      ${dayCard(activeDay, true)}
+      <article class="card">
+        <h2>Progression rules</h2>
+        <ul>
+          <li>Most sets stop with 1–3 reps in reserve.</li>
+          <li>When you hit the top of the rep range on all sets, increase load next time.</li>
+          <li>If load jumps are too big, squeeze out more reps first.</li>
+          <li>Add sets only to priority muscles: chest, side delts, biceps, triceps.</li>
+          <li>Weekend job: walk a lot, sleep, and avoid eating like you earned a binge.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Reality check</h2>
+        <div class="callout">Dropping 15 lb in less than 60 days is aggressive. You can get visibly leaner fast, but the six-pack outcome is mostly diet compliance, daily steps, and sleep. The workout is the support system, not the whole movie.</div>
+      </article>`;
+
+    weekHost.innerHTML = days.map(d => dayCard(d)).join('') + `
+      <article class="card">
+        <h2>Equipment fallback</h2>
+        <ul>
+          <li>No bench: use floor press and elevated push-ups.</li>
+          <li>No dumbbells: load a backpack, use bands, and slow eccentrics.</li>
+          <li>No anything: use push-up progressions, split squats, lunges, pike push-ups, rows with bands or a sturdy setup.</li>
+        </ul>
+      </article>`;
+
+    supplementsHost.innerHTML = `
+      <article class="card">
+        <h2>Minimal stack that is actually worth a damn</h2>
+        <div class="callout">Creatine is excluded because you changed your mind. Good. We stick to what is useful and not mostly marketing.</div>
+      </article>
+      ${supplements.map(s => `
+        <article class="card">
+          <div class="section-title">${s.name}</div>
+          <div class="meta"><span class="pill">${s.verdict}</span></div>
+          <ul>
+            <li><b>Why:</b> ${s.why}</li>
+            <li><b>How much / when:</b> ${s.take}</li>
+            <li><b>Watch out:</b> ${s.caution}</li>
+          </ul>
+          <div class="links"><a href="${s.link}">Amazon link</a></div>
+        </article>`).join('')}
+      <article class="card">
+        <h2>Skip list</h2>
+        <ul>
+          <li>BCAAs if protein is already adequate.</li>
+          <li>Proprietary fat burners and thermogenic stacks.</li>
+          <li>CLA, glutamine, test boosters, turkesterone, detox tea nonsense.</li>
+        </ul>
+      </article>`;
+
+    foodHost.innerHTML = `
+      <article class="card">
+        <h2>Food stuff to stay away from</h2>
+        <ul>${avoid.map(x => `<li>${x}</li>`).join('')}</ul>
+      </article>
+      <article class="card">
+        <h2>What to do instead</h2>
+        <ul>
+          <li>Hit protein first at each meal.</li>
+          <li>Build around lean protein, fruit, vegetables, potatoes, rice, Greek yogurt, eggs, and simple repeatable meals.</li>
+          <li>Keep weekend structure. Spain body does not come from weekday heroics and Saturday sabotage.</li>
+          <li>Aim for 7,000–10,000+ steps per day.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>Later app feature</h2>
+        <p class="small">Take a photo of each meal, then score it against your cut rules: protein anchor, calorie density, liquid calories, fiber, and portion creep. That is a solid next build.</p>
+      </article>`;
+
+    sourcesHost.innerHTML = `
+      <article class="card">
+        <h2>Reading stack</h2>
+        <p class="small">Use evidence-based sources for decisions. Use bodybuilding media for motivation only.</p>
+      </article>
+      ${sources.map(([name, url, why]) => `
+        <article class="card">
+          <div class="section-title">${name}</div>
+          <div class="small">${why}</div>
+          <div class="links"><a href="${url}">${url}</a></div>
+        </article>`).join('')}`;
+
+    document.querySelectorAll('.tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('section.grid').forEach(s => s.classList.add('hidden'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.remove('hidden');
+      });
+    });
+  </script>
+</body>
+</html>
